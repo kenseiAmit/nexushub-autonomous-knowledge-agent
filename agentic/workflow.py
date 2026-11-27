@@ -105,3 +105,91 @@ def memory_persist_node(state: NexusHubState) -> Dict[str, Any]:
     )
     user_name: Optional[str] = customer_ctx.get("user_name") or metadata.get("user_name")
 
+    for tc in ops_res.get("tool_calls") or []:
+        out = tc.get("output")
+        if isinstance(out, dict):
+            u_dict = out.get("user") or {}
+            if u_dict.get("user_id"):
+                ext_user_id = u_dict["user_id"]
+                user_name = u_dict.get("full_name") or user_name
+                break
+            if out.get("user_id"):
+                ext_user_id = out["user_id"]
+                user_name = out.get("full_name") or user_name
+                break
+
+    tags_list = cls_info.get("tags") or []
+    tags_str = ", ".join(tags_list) if isinstance(tags_list, list) else str(tags_list)
+    if metadata.get("tags"):
+        tags_str = f"{metadata['tags']}, {tags_str}".strip(", ")
+
+    db_record = persist_ticket_interaction(
+        ticket_id=ticket_id,
+        user_message=user_query,
+        ai_message=ai_reply,
+        account_id=account_id,
+        external_user_id=ext_user_id,
+        user_name=user_name,
+        channel=str(metadata.get("channel") or "chat"),
+        status=str(resolution.get("status") or "resolved"),
+        main_issue_type=cls_info.get("issue_type"),
+        tags=tags_str or None,
+    )
+
+    resolution["persisted_ticket"] = db_record
+    invoked = list(state.get("agents_invoked") or [])
+    invoked.append("memory_persist_node")
+
+    return {
+        "resolution": resolution,
+        "agents_invoked": invoked,
+    }
+
+
+def create_nexushub_workflow(
+    checkpointer: Optional[MemorySaver] = None,
+) -> CompiledStateGraph:
+    """Construct and compile the custom NexusHub multi-agent StateGraph from scratch."""
+    workflow = StateGraph(NexusHubState)
+
+    # Register specialized agent & memory nodes
+    workflow.add_node("memory_load_node", memory_load_node)
+    workflow.add_node("classifier_agent", classifier_agent)
+    workflow.add_node("supervisor_agent", supervisor_agent)
+    workflow.add_node("operations_agent", operations_agent)
+    workflow.add_node("knowledge_resolver_agent", knowledge_resolver_agent)
+    workflow.add_node("escalation_agent", escalation_agent)
+    workflow.add_node("response_synthesizer_agent", response_synthesizer_agent)
+    workflow.add_node("memory_persist_node", memory_persist_node)
+
+    # Wire deterministic intake & classification edges
+    workflow.add_edge(START, "memory_load_node")
+    workflow.add_edge("memory_load_node", "classifier_agent")
+    workflow.add_edge("classifier_agent", "supervisor_agent")
+
+    # Wire dynamic Supervisor conditional routing edges
+    workflow.add_conditional_edges(
+        source="supervisor_agent",
+        path=route_from_supervisor,
+        path_map={
+            "operations_agent": "operations_agent",
+            "knowledge_resolver_agent": "knowledge_resolver_agent",
+            "escalation_agent": "escalation_agent",
+            "response_synthesizer_agent": "response_synthesizer_agent",
+        },
+    )
+
+    # Specialists report back to the Supervisor for confidence & policy verification
+    workflow.add_edge("operations_agent", "supervisor_agent")
+    workflow.add_edge("knowledge_resolver_agent", "supervisor_agent")
+
+    # Terminal synthesis / escalation nodes commit to persistent memory before END
+    workflow.add_edge("response_synthesizer_agent", "memory_persist_node")
+    workflow.add_edge("escalation_agent", "memory_persist_node")
+    workflow.add_edge("memory_persist_node", END)
+
+    active_checkpointer = checkpointer if checkpointer is not None else MemorySaver()
+    return workflow.compile(checkpointer=active_checkpointer)
+
+
+orchestrator: CompiledStateGraph = create_nexushub_workflow()
