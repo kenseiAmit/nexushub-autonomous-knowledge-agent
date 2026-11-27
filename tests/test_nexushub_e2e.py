@@ -271,3 +271,277 @@ def test_database_schemas_and_knowledge_base_articles():
         assert len(articles) == 16
         all_tags = " ".join(a.tags or "" for a in articles).lower()
         for category in ["technical", "billing", "account", "reservation", "subscription", "escalation"]:
+            assert category in all_tags
+
+    with metropass_session() as session:
+        assert session.query(metropass.User).count() == 6
+        assert session.query(metropass.Experience).count() == 7
+        assert session.query(metropass.Subscription).count() == 6
+        assert session.query(metropass.Reservation).count() >= 5
+
+
+# ---------------------------------------------------------------------------
+# 2. Support Operations Tools, Policy Guardrails & FastMCP Protocol Tests
+# ---------------------------------------------------------------------------
+
+def test_metropass_support_tools_and_validation():
+    assert lookup_metropass_user_fn("")["success"] is False
+    missing_res = lookup_metropass_user_fn("nonexistent@nowhere.org")
+    assert missing_res["success"] is False and missing_res["found"] is False
+    assert manage_subscription_fn("f556c0", "invalid_op")["success"] is False
+
+    bob = lookup_metropass_user_fn("bob.stone@granite.com")
+    assert bob["success"] is True and bob["user"]["user_id"] == "f556c0"
+    assert bob["subscription"]["tier"] == "basic"
+
+    upgraded = manage_subscription_fn("f556c0", "upgrade_to_premium")
+    assert upgraded["success"] is True
+    assert upgraded["updated_subscription"]["tier"] == "premium"
+    assert upgraded["updated_subscription"]["monthly_quota"] == 8
+
+    exps = list_metropass_experiences_fn(location_filter="Paulo")
+    assert exps["success"] is True and exps["count"] >= 2
+
+    booked = manage_reservation_fn("f556c0", "reserve", experience_identifier="Modern Art at MASP")
+    assert booked["success"] is True
+    res_id = booked["reservation"]["reservation_id"]
+
+    cancelled = manage_reservation_fn("f556c0", "cancel", reservation_id=res_id)
+    assert cancelled["success"] is True
+    assert cancelled["cancelled_reservation"]["status"] == "cancelled"
+
+
+def test_blocked_account_and_refund_policy_gates():
+    # Blocked account enforcement (Alice Kingsley: a4ab87)
+    blocked_book = manage_reservation_fn("a4ab87", "reserve", experience_identifier="Sunset Paddleboarding")
+    assert blocked_book["success"] is False
+    assert blocked_book["requires_escalation"] is True
+
+    blocked_reactivate = manage_subscription_fn("a4ab87", "reactivate")
+    assert blocked_reactivate["success"] is False
+    assert blocked_reactivate["requires_escalation"] is True
+
+    # Discretionary subscription refund -> requires Billing Support Lead approval
+    sub_refund = process_refund_request_fn("88382b", "I want my monthly subscription fee refunded")
+    assert sub_refund["eligible_for_auto_refund"] is False
+    assert sub_refund["requires_escalation"] is True
+
+    # Venue-cancelled event reservation -> eligible for automatic refund + slot restoration
+    venue_refund = process_refund_request_fn(
+        "88382b",
+        "Event cancelled by venue due to storm",
+        reservation_id="res004",
+    )
+    assert venue_refund["eligible_for_auto_refund"] is True
+    assert venue_refund["requires_escalation"] is False
+
+
+def test_fastmcp_server_protocol_roundtrip():
+    tool_names = asyncio.run(list_mcp_tool_names_async())
+    expected = {
+        "lookup_metropass_user",
+        "list_metropass_experiences",
+        "manage_subscription",
+        "manage_reservation",
+        "process_refund_request",
+        "search_knowledge_base",
+        "retrieve_customer_history",
+    }
+    assert expected.issubset(set(tool_names))
+
+    mcp_lookup = asyncio.run(
+        call_mcp_tool_async("lookup_metropass_user", {"user_identifier": "cathy.bloom@florals.org"})
+    )
+    assert mcp_lookup["found"] is True
+    assert mcp_lookup["user"]["user_id"] == "88382b"
+
+    mcp_kb = asyncio.run(
+        call_mcp_tool_async("search_knowledge_base", {"query": "QR code not scanning", "top_k": 2})
+    )
+    assert mcp_kb["sufficient_confidence"] is True
+
+
+# ---------------------------------------------------------------------------
+# 3. Hybrid RAG Confidence Scoring & Memory Helper Unit Tests
+# ---------------------------------------------------------------------------
+
+def test_rag_confidence_scoring_and_threshold_separation():
+    empty = search_knowledge_base_fn("   ")
+    assert empty["success"] is False and empty["sufficient_confidence"] is False
+
+    qr_hit = search_knowledge_base_fn("My QR code is not scanning at the venue entrance")
+    assert qr_hit["sufficient_confidence"] is True
+    assert qr_hit["confidence_score"] >= CONFIDENCE_THRESHOLD
+    assert "QR Code" in qr_hit["articles"][0]["title"]
+
+    rollover_hit = search_knowledge_base_fn("Do unused monthly experience credits roll over?")
+    assert rollover_hit["sufficient_confidence"] is True
+    assert rollover_hit["confidence_score"] >= CONFIDENCE_THRESHOLD
+
+    irrelevant = search_knowledge_base_fn(
+        "How do I configure Kubernetes BGP peering for nuclear submarine telemetry?"
+    )
+    assert irrelevant["sufficient_confidence"] is False
+    assert irrelevant["confidence_score"] < CONFIDENCE_THRESHOLD
+
+
+def test_identifier_extraction_and_guest_ticket_upgrade():
+    assert extract_user_identifier_from_text("Reach me at bob.stone@granite.com please") == "bob.stone@granite.com"
+    assert extract_user_identifier_from_text("Hi, I am Cathy Bloom and need help") == "88382b"
+    assert extract_user_identifier_from_text("Anonymous general question") is None
+
+    # Persist first as guest, then upgrade ownership when customer identifies mid-conversation
+    first = persist_ticket_interaction(
+        ticket_id="TKT-UPGRADE-1",
+        user_message="Hello, I have a billing question.",
+        ai_message="Sure, please share your email.",
+        external_user_id="guest",
+    )
+    assert first["external_user_id"] == "guest"
+
+    second = persist_ticket_interaction(
+        ticket_id="TKT-UPGRADE-1",
+        user_message="My email is bob.stone@granite.com",
+        ai_message="Found your account!",
+        external_user_id="f556c0",
+        user_name="Bob Stone",
+    )
+    assert second["external_user_id"] == "f556c0"
+    assert second["total_messages_in_ticket"] == 4
+
+    hist = retrieve_customer_history_fn("f556c0")
+    assert hist["is_returning_customer"] is True
+    assert any(t["ticket_id"] == "TKT-UPGRADE-1" for t in hist["prior_tickets"])
+
+
+def test_supervisor_hard_loop_cap_and_router_validation():
+    capped_state: Any = {
+        "agents_invoked": ["a1", "a2", "a3", "a4", "a5", "a6", "a7"],
+        "operations_result": {"requires_escalation": True},
+    }
+    out = supervisor_agent(capped_state)
+    assert out["next_agent"] == "escalation_agent"
+    assert route_from_supervisor({"next_agent": "invalid_target"}) == "response_synthesizer_agent"  # type: ignore[arg-type]
+
+
+# ---------------------------------------------------------------------------
+# 4. End-to-End 8-Node LangGraph Multi-Agent Workflow Tests
+# ---------------------------------------------------------------------------
+
+def test_e2e_rag_knowledge_resolution():
+    app = create_nexushub_workflow()
+    res = run_ticket(
+        app,
+        "My MetroPass mobile app keeps crashing on Android whenever I open the catalog. How can I fix this?",
+        ticket_id="TKT-TEST-RAG-1",
+        ticket_metadata={"channel": "mobile_app", "urgency": "medium"},
+    )
+    assert res["classification"]["issue_type"] == "technical"
+    assert "knowledge_resolver_agent" in res["agents_invoked"]
+    assert res["rag_result"]["sufficient_confidence"] is True
+    assert res["resolution"]["status"] == "resolved"
+    reply = res["messages"][-1].content.lower()
+    assert "cache" in reply or "update" in reply
+
+
+def test_e2e_transactional_tool_execution_and_routing():
+    app = create_nexushub_workflow()
+    res = run_ticket(
+        app,
+        "Hi, I'm Bob Stone (bob.stone@granite.com). Please pause my MetroPass subscription for now.",
+        ticket_id="TKT-TEST-OPS-1",
+        ticket_metadata={"channel": "web", "user_email": "bob.stone@granite.com"},
+    )
+    assert "operations_agent" in res["agents_invoked"]
+    assert res["resolution"]["status"] == "resolved"
+    assert lookup_metropass_user_fn("f556c0")["subscription"]["status"] == "paused"
+
+
+def test_e2e_compound_multi_agent_chaining():
+    app = create_nexushub_workflow()
+    res = run_ticket(
+        app,
+        "Hi, I'm Bob Stone (bob.stone@granite.com). Please upgrade my subscription to Premium, reserve Modern Art at MASP, and tell me if unused monthly credits roll over.",
+        ticket_id="TKT-TEST-COMPOUND-1",
+        ticket_metadata={"channel": "web", "user_email": "bob.stone@granite.com"},
+    )
+    assert "operations_agent" in res["agents_invoked"]
+    assert "knowledge_resolver_agent" in res["agents_invoked"]
+    assert res["resolution"]["status"] == "resolved"
+    assert res["resolution"]["handling_agent"] == "operations_agent+knowledge_resolver_agent"
+    assert lookup_metropass_user_fn("f556c0")["subscription"]["tier"] == "premium"
+
+
+def test_e2e_low_confidence_and_policy_escalations():
+    app = create_nexushub_workflow()
+
+    oos_res = run_ticket(
+        app,
+        "Can I trade cryptocurrency derivatives and book flights to Mars inside MetroPass?",
+        ticket_id="TKT-TEST-ESC-OOS",
+        ticket_metadata={"channel": "chat", "urgency": "low"},
+    )
+    assert "escalation_agent" in oos_res["agents_invoked"]
+    assert oos_res["resolution"]["status"] == "escalated"
+
+    blocked_res = run_ticket(
+        app,
+        "I am Alice Kingsley (alice.kingsley@wonderland.com). My account is blocked—please unblock me immediately!",
+        ticket_id="TKT-TEST-ESC-BLOCKED",
+        ticket_metadata={"channel": "email", "urgency": "high", "user_email": "alice.kingsley@wonderland.com"},
+    )
+    assert blocked_res["classification"]["urgency"] in {"high", "critical"}
+    assert "escalation_agent" in blocked_res["agents_invoked"]
+    assert blocked_res["resolution"]["status"] == "escalated"
+
+
+def test_e2e_metadata_critical_urgency_override():
+    app = create_nexushub_workflow()
+    res = run_ticket(
+        app,
+        "My MetroPass mobile app keeps crashing on Android whenever I open the catalog. How can I fix this?",
+        ticket_id="TKT-TEST-URG-1",
+        ticket_metadata={"channel": "mobile_app", "urgency": "critical"},
+    )
+    assert res["classification"]["urgency"] == "critical"
+
+
+def test_e2e_short_term_and_persistent_returning_customer_memory():
+    app = create_nexushub_workflow()
+
+    session1 = run_ticket(
+        app,
+        "Hello, I'm Frank Ocean (frank.ocean@seawaves.io). Please cancel my Sunset Paddleboarding reservation.",
+        ticket_id="TKT-MEM-SESSION-1",
+        ticket_metadata={"channel": "chat", "user_email": "frank.ocean@seawaves.io"},
+    )
+    assert session1["resolution"]["status"] == "resolved"
+    assert lookup_metropass_user_fn("e6376d")["reservations"][0]["status"] == "cancelled"
+
+    session1_turn2 = run_ticket(
+        app,
+        "Thanks! Could you also reserve Ibirapuera Park Bike Ride for me?",
+        ticket_id="TKT-MEM-SESSION-1",
+    )
+    assert session1_turn2["resolution"]["status"] == "resolved"
+    assert len(session1_turn2["messages"]) == 4
+
+    app_fresh_process = create_nexushub_workflow()
+    session2 = run_ticket(
+        app_fresh_process,
+        "Hi, it's Frank Ocean (frank.ocean@seawaves.io) again. Can you remind me what changes we made in my previous support ticket?",
+        ticket_id="TKT-MEM-SESSION-2",
+        ticket_metadata={"channel": "email", "user_email": "frank.ocean@seawaves.io"},
+    )
+    assert session2["customer_context"]["is_returning_customer"] is True
+    assert session2["customer_context"]["prior_ticket_count"] >= 1
+    reply2 = session2["messages"][-1].content.lower()
+    assert "paddleboarding" in reply2 or "ibirapuera" in reply2
+
+
+def test_published_telemetry_snapshot_integrity():
+    snap_path = Path(__file__).resolve().parents[1] / "docs" / "metrics" / "database_telemetry_snapshot.json"
+    data = json.loads(snap_path.read_text(encoding="utf-8"))
+    assert data["knowledge_base_articles_count"] == 16
+    assert data["persisted_tickets_count"] >= 8
+    assert len(data["metropass_post_run_accounts"]) == 6
