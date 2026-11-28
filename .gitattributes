@@ -1,0 +1,30 @@
+# Normalize line endings across macOS / Linux / Windows
+* text=auto eol=lf
+
+# Explicit text formats
+*.py text diff=python
+*.md text diff=markdown
+*.json text
+*.jsonl text
+*.csv text
+*.yml text
+*.yaml text
+*.ini text
+*.svg text
+*.ipynb text
+
+# Binary assets (prevent line-ending mutation and noisy diffs)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.db binary
+*.sqlite3 binary
+
+# GitHub Linguist overrides (keep repository language stats accurate to Python source)
+*.ipynb linguist-documentation
+notebooks/** linguist-documentation
+docs/** linguist-documentation
+agentic/design/** linguist-documentation
+data/external/*.jsonl linguist-generated=true
+data/external/*.db linguist-generated=true
+data/core/*.db linguist-generated=true
