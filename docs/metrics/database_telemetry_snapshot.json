@@ -1,0 +1,156 @@
+{
+  "knowledge_base_articles_count": 16,
+  "persisted_tickets_count": 8,
+  "persisted_tickets": [
+    {
+      "ticket_id": "seed-ticket-001",
+      "channel": "chat",
+      "created_at": "2026-11-28 15:34:26",
+      "user_name": "Alice Kingsley",
+      "external_user_id": "a4ab87",
+      "status": "open",
+      "main_issue_type": "account",
+      "tags": "login, access",
+      "message_count": 1
+    },
+    {
+      "ticket_id": "TKT-DEMO-001",
+      "channel": "mobile_app",
+      "created_at": "2026-11-28 15:34:46",
+      "user_name": "Guest User",
+      "external_user_id": "guest",
+      "status": "resolved",
+      "main_issue_type": "technical",
+      "tags": "QR code, technical issue, museum, Wi-Fi",
+      "message_count": 2
+    },
+    {
+      "ticket_id": "TKT-DEMO-002",
+      "channel": "web",
+      "created_at": "2026-11-28 15:35:04",
+      "user_name": "Bob Stone",
+      "external_user_id": "f556c0",
+      "status": "resolved",
+      "main_issue_type": "account",
+      "tags": "subscription upgrade, reservation, Modern Art, MASP",
+      "message_count": 2
+    },
+    {
+      "ticket_id": "TKT-DEMO-003",
+      "channel": "chat",
+      "created_at": "2026-11-28 15:35:32",
+      "user_name": "Bob Stone",
+      "external_user_id": "f556c0",
+      "status": "resolved",
+      "main_issue_type": "account",
+      "tags": "account, reservations, premium, credit rollover",
+      "message_count": 2
+    },
+    {
+      "ticket_id": "TKT-DEMO-004",
+      "channel": "email",
+      "created_at": "2026-11-28 15:35:44",
+      "user_name": "Alice Kingsley",
+      "external_user_id": "a4ab87",
+      "status": "escalated",
+      "main_issue_type": "account",
+      "tags": "account, blocked, urgent",
+      "message_count": 2
+    },
+    {
+      "ticket_id": "TKT-DEMO-005",
+      "channel": "email",
+      "created_at": "2026-11-28 15:35:57",
+      "user_name": "Cathy Bloom",
+      "external_user_id": "88382b",
+      "status": "escalated",
+      "main_issue_type": "billing",
+      "tags": "refund, subscription, billing",
+      "message_count": 2
+    },
+    {
+      "ticket_id": "TKT-DEMO-006",
+      "channel": "chat",
+      "created_at": "2026-11-28 15:36:10",
+      "user_name": "Guest User",
+      "external_user_id": "guest",
+      "status": "escalated",
+      "main_issue_type": "out_of_scope",
+      "tags": "travel, cryptocurrency, booking",
+      "message_count": 2
+    },
+    {
+      "ticket_id": "TKT-MULTITURN-EVA",
+      "channel": "chat",
+      "created_at": "2026-11-28 15:36:22",
+      "user_name": "Eva Green",
+      "external_user_id": "f1f10d",
+      "status": "resolved",
+      "main_issue_type": "account",
+      "tags": "account status, reactivation, subscription",
+      "message_count": 4
+    }
+  ],
+  "metropass_post_run_accounts": [
+    {
+      "user_id": "a4ab87",
+      "full_name": "Alice Kingsley",
+      "email": "alice.kingsley@wonderland.com",
+      "is_blocked": 1,
+      "tier": "basic",
+      "sub_status": "cancelled",
+      "monthly_quota": 4,
+      "active_reservations": 2
+    },
+    {
+      "user_id": "f556c0",
+      "full_name": "Bob Stone",
+      "email": "bob.stone@granite.com",
+      "is_blocked": 0,
+      "tier": "premium",
+      "sub_status": "active",
+      "monthly_quota": 8,
+      "active_reservations": 2
+    },
+    {
+      "user_id": "88382b",
+      "full_name": "Cathy Bloom",
+      "email": "cathy.bloom@florals.org",
+      "is_blocked": 0,
+      "tier": "premium",
+      "sub_status": "active",
+      "monthly_quota": 8,
+      "active_reservations": 2
+    },
+    {
+      "user_id": "888fb2",
+      "full_name": "David Noir",
+      "email": "david.noir@shadowmail.com",
+      "is_blocked": 1,
+      "tier": "basic",
+      "sub_status": "active",
+      "monthly_quota": 4,
+      "active_reservations": 0
+    },
+    {
+      "user_id": "f1f10d",
+      "full_name": "Eva Green",
+      "email": "eva.green@ecosoul.net",
+      "is_blocked": 0,
+      "tier": "basic",
+      "sub_status": "active",
+      "monthly_quota": 4,
+      "active_reservations": 0
+    },
+    {
+      "user_id": "e6376d",
+      "full_name": "Frank Ocean",
+      "email": "frank.ocean@seawaves.io",
+      "is_blocked": 0,
+      "tier": "premium",
+      "sub_status": "active",
+      "monthly_quota": 8,
+      "active_reservations": 1
+    }
+  ]
+}
