@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" width="100%">
+  <rect width="960" height="280" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <rect x="0" y="0" width="960" height="36" rx="14" fill="#1E293B"/>
+  <circle cx="22" cy="18" r="6" fill="#EF4444"/>
+  <circle cx="42" cy="18" r="6" fill="#F59E0B"/>
+  <circle cx="62" cy="18" r="6" fill="#10B981"/>
+  <text x="480" y="22.5" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">python app.py --demo   # Multi-Agent Chaining + Returning Customer Memory Trace</text>
+
+  <g font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="12" transform="translate(26, 62)">
+    <text x="0" y="0" fill="#38BDF8">[memory_load]</text>
+    <text x="136" y="0" fill="#CBD5E1">Ticket: TKT-DEMO-003 (chat) | Returning User: Bob Stone (f556c0, 1 prior ticket recalled)</text>
+
+    <text x="0" y="26" fill="#FBBF24">[classifier]</text>
+    <text x="136" y="26" fill="#94A3B8">issue=account | urgency=low | requires_ops=True | requires_kb=True (compound multi-hop)</text>
+
+    <text x="0" y="52" fill="#10B981">[operations]</text>
+    <text x="136" y="52" fill="#E2E8F0">FastMCP -&gt; lookup_metropass_user("f556c0") : tier=premium, quota=8, active_res=2 (MASP + Lapa)</text>
+
+    <text x="0" y="78" fill="#C084FC">[kb_resolver]</text>
+    <text x="136" y="78" fill="#E2E8F0">search_knowledge_base("Premium credit rollover") -&gt; confidence=0.960 (&gt;= 0.55 gate PASS)</text>
+
+    <line x1="0" y1="98" x2="908" y2="98" stroke="#1E293B" stroke-width="1.5"/>
+
+    <text x="0" y="122" fill="#6EE7B7" font-weight="700">✓ Agent Trace:</text>
+    <text x="148" y="122" fill="#F8FAFC">memory_load -&gt; classifier -&gt; supervisor -&gt; operations -&gt; supervisor -&gt; resolver -&gt; synthesizer -&gt; persist</text>
+
+    <text x="0" y="148" fill="#6EE7B7" font-weight="700">✓ Policy Guard:</text>
+    <text x="148" y="148" fill="#F8FAFC">TKT-DEMO-004 (is_blocked=True, 4h SLA) &amp; TKT-DEMO-006 (conf &lt; 0.55) -&gt; Escalated to Tier-2 Specialists</text>
+
+    <text x="0" y="176" fill="#94A3B8">Persisted State -&gt; nexushub.db (8 tickets, turn-by-turn messages) · metropass.db (ACID rollback-safe mutations)</text>
+  </g>
+</svg>
