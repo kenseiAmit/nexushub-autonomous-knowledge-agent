@@ -108,3 +108,28 @@ nexushub-autonomous-knowledge-agent/
     └── test_nexushub_e2e.py            # 14-test FastMCP, RAG, ORM & E2E LangGraph suite
 ```
 
+---
+
+## Quick Start
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# Run all 14 automated database, FastMCP, RAG & E2E StateGraph tests (works offline in CI!)
+pytest tests/ -v
+
+# Run live OpenAI multi-agent demo or interactive CLI session
+cp .env.example .env   # Set OPENAI_API_KEY
+python app.py --demo
+python app.py --interactive --ticket-id TKT-LIVE-001
+```
+
+---
+
+## Author & License
+
+**Amit Kumar** ([@kenseiAmit](https://github.com/kenseiAmit)) · [Portfolio](https://kenseiamit.github.io) · [LinkedIn](https://www.linkedin.com/in/kenseiamit/)
+
+Released under the [MIT License](LICENSE).
