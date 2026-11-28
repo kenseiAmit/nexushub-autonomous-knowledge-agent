@@ -58,3 +58,53 @@ flowchart TD
 
     SYNTH --> MEM_OUT["memory_persist_node\n(Persist Ticket, Metadata & Transcript)"]
     ESC --> MEM_OUT
+    MEM_OUT -.-> CORE[("nexushub.db: tickets & messages")]
+    MEM_OUT --> END((END))
+```
+
+---
+
+## End-to-End Scenario Validation & Telemetry
+
+| Scenario / Ticket ID | Multi-Agent Routing Path | Tools / Guardrails Verified | Outcome |
+| :--- | :--- | :--- | :---: |
+| **1. Technical QR Check-In** (`TKT-DEMO-001`) | `classifier -> supervisor -> resolver -> synthesizer` | `search_knowledge_base` (`conf = 1.00`) | **Resolved** |
+| **2. Upgrade + Event Booking** (`TKT-DEMO-002`) | `classifier -> supervisor -> operations -> synthesizer` | `manage_subscription(upgrade)`, `manage_reservation(MASP)` | **Resolved** |
+| **3. Returning User Multi-Hop** (`TKT-DEMO-003`) | `classifier -> supervisor -> operations -> resolver -> synthesizer` | Cross-session `nexushub.db` recall + `lookup_user` + `search_kb` (`0.96`) | **Resolved** |
+| **4. Blocked Account + High Urgency** (`TKT-DEMO-004`) | `classifier -> supervisor -> operations -> escalation` | `lookup_metropass_user` (`is_blocked=True`) + `4h High Priority SLA` | **Escalated** |
+| **5. Subscription Refund Dispute** (`TKT-DEMO-005`) | `classifier -> supervisor -> operations -> escalation` | `process_refund_request` (`requires_escalation=True`, Billing Lead `24h SLA`) | **Escalated** |
+| **6. Out-of-Scope Query** (`TKT-DEMO-006`) | `classifier -> supervisor -> resolver -> escalation` | `search_knowledge_base` (`confidence < 0.55` gate) | **Escalated** |
+| **7. Multi-Turn Intra-Session** (`TKT-MULTITURN-EVA`) | 2 turns on shared `thread_id` (`MemorySaver`) | Implicit identity retention -> `manage_subscription(reactivate)` | **Resolved** |
+
+![7-Scenario Multi-Agent Routing & Escalation Scorecard](docs/images/01_scenario_routing_scorecard.png)
+
+![Calibrated Hybrid RAG Confidence Gate & Dual-DB Telemetry](docs/images/02_hybrid_rag_and_memory_telemetry.png)
+
+---
+
+## Repository Structure
+
+```text
+nexushub-autonomous-knowledge-agent/
+├── app.py                            # CLI runner (--demo showcase & --interactive chat)
+├── utils.py                          # Transactional DB helpers, run_ticket() & /status CLI
+├── agentic/
+│   ├── __init__.py                   # OpenAI & injectable offline LLM/Embeddings factory
+│   ├── state.py                      # Strongly typed NexusHubState (MessagesState)
+│   ├── workflow.py                   # Custom 8-node LangGraph StateGraph & memory nodes
+│   ├── agents/                       # classifier, supervisor, operations, resolver, escalation, synthesizer
+│   ├── tools/                        # FastMCP server, MetroPass ORM tools, Hybrid RAG, Memory tools
+│   └── design/                       # Detailed architecture & RAG/memory design specs
+├── data/
+│   ├── models/                       # SQLAlchemy ORM schemas (metropass.py & nexushub.py)
+│   ├── core/nexushub.db                # Core KB (16 articles) & persistent ticket/message store
+│   └── external/                     # MetroPass DB & deterministic JSONL seed fixtures
+├── notebooks/                        # Step-by-step DB setup, KB ingestion & agent notebooks
+├── docs/
+│   ├── CASE_STUDY.md                 # Architectural deep-dive & guardrail rationale
+│   ├── images/                       # Retina architecture blueprint & telemetry scorecards
+│   └── metrics/                      # Post-run relational database telemetry snapshot JSON
+└── tests/
+    └── test_nexushub_e2e.py            # 14-test FastMCP, RAG, ORM & E2E LangGraph suite
+```
+
