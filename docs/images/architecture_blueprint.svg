@@ -1,0 +1,334 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 880" width="1480" height="880" role="img" aria-label="NexusHub — Multi-Agent Support Brain (LangGraph, FastMCP &amp; RAG) — Enterprise Architecture Blueprint">
+  <defs>
+    <pattern id="archGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.8" stroke-opacity="0.7"/>
+    </pattern>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <filter id="zoneShadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.04"/>
+    </filter>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#7C3AED"/>
+    </marker>
+    <linearGradient id="topBarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="35%" stop-color="#4F46E5"/>
+      <stop offset="70%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Daylight Slate Frame -->
+  <rect width="1480" height="880" rx="20" fill="#F8FAFC"/>
+  <rect width="1480" height="880" rx="20" fill="url(#archGrid)"/>
+  <rect x="1" y="1" width="1478" height="878" rx="19" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Top Header Banner -->
+  <path d="M 2 20 Q 2 2 20 2 L 1460 2 Q 1478 2 1478 20 L 1478 92 L 2 92 Z" fill="#FFFFFF"/>
+  <rect x="2" y="2" width="1476" height="5" rx="2.5" fill="url(#topBarGrad)"/>
+  <line x1="2" y1="92" x2="1478" y2="92" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <g transform="translate(28, 22)"><rect width="48" height="48" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2"/><g transform="translate(4.0, 4.0)"><circle cx="11" cy="12" r="3.3" fill="none" stroke="#2563EB" stroke-width="1.9"/><circle cx="29" cy="12" r="3.3" fill="none" stroke="#2563EB" stroke-width="1.9"/><circle cx="20" cy="29" r="3.5" fill="none" stroke="#2563EB" stroke-width="1.9"/><circle cx="20" cy="19" r="2.5" fill="#2563EB"/><path d="M13.5 14 L18 17.5 M26.5 14 L22 17.5 M20 21.5 V25.5" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round"/></g></g>
+  <text x="90" y="45" fill="#0F172A" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="19.2" font-weight="800" letter-spacing="-0.4">NexusHub — Multi-Agent Support Brain (LangGraph, FastMCP &amp; RAG)</text>
+  <text x="90" y="68" fill="#475569" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.3" font-weight="500">Reference Blueprint · 8-Node Supervisor StateGraph, 7 FastMCP Tools, 0.55 Hybrid RAG Gate &amp; Dual SQLite Memory</text>
+
+  <!-- Header Right Legend -->
+  <g transform="translate(918, 20)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600">
+    <rect width="534" height="52" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+    <line x1="16" y1="18" x2="46" y2="18" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#arrowIndigo)"/>
+    <text x="54" y="22" fill="#334155">Ticket &amp; Memory Ingress</text>
+    <line x1="258" y1="18" x2="288" y2="18" stroke="#059669" stroke-width="2.2" marker-end="url(#arrowEmerald)"/>
+    <text x="296" y="22" fill="#334155">Triage, FastMCP &amp; RAG</text>
+    <line x1="16" y1="37" x2="46" y2="37" stroke="#7C3AED" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arrowPurple)"/>
+    <text x="54" y="41" fill="#334155">Supervisor StateGraph</text>
+    <rect x="258" y="30" width="28" height="13" rx="3" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.3" stroke-dasharray="3 2"/>
+    <text x="296" y="41" fill="#991B1B">0.55 &amp; Policy SLA Gate</text>
+  </g>
+
+  <!-- SWIMLANE 01 -->
+  <g transform="translate(28, 112)" filter="url(#zoneShadow)">
+    <rect width="296" height="664" rx="16" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.5"/>
+    <path d="M 1 16 Q 1 1 16 1 L 280 1 Q 295 1 295 16 L 295 58 L 1 58 Z" fill="#F0F9FF"/>
+    <line x1="1" y1="58" x2="295" y2="58" stroke="#BAE6FD" stroke-width="1.2"/>
+    <rect x="16" y="15" width="28" height="28" rx="7" fill="#0284C7"/>
+    <text x="30" y="34" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="800">01</text>
+    <text x="54" y="28" fill="#0C4A6E" font-family="Inter, -apple-system, sans-serif" font-size="12.2" font-weight="800" letter-spacing="0.4">MULTI-CHANNEL INGRESS</text>
+    <text x="54" y="45" fill="#0369A1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="600">Tickets · MetroPass · NexusHub</text>
+  </g>
+  
+  <g transform="translate(44, 190)" filter="url(#cardShadow)">
+    <rect width="264" height="156" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.3"/>
+    <rect x="0" y="0" width="5" height="156" rx="2.5" fill="#0284C7"/>
+    <g transform="translate(18, 16)"><rect width="40" height="40" rx="10" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.2"/><g transform="translate(0.0, 0.0)"><circle cx="16.5" cy="14" r="4.2" fill="none" stroke="#0284C7" stroke-width="1.9"/><path d="M9 29 C9 24.5 12.4 21.8 16.5 21.8 C20.6 21.8 24 24.5 24 29" fill="none" stroke="#0284C7" stroke-width="1.9" stroke-linecap="round"/><circle cx="25.5" cy="15.5" r="3.2" fill="none" stroke="#0284C7" stroke-width="1.7"/><path d="M26 22 C29 22.6 31.5 25 31.5 29" fill="none" stroke="#0284C7" stroke-width="1.7" stroke-linecap="round"/></g></g>
+    <text x="68" y="32" fill="#0F172A" font-family="Inter, -apple-system, sans-serif" font-size="14" font-weight="800">Support Channels</text>
+    <text x="68" y="50" fill="#0284C7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.6" font-weight="700">chat · mobile · web · email</text>
+    <line x1="18" y1="68" x2="248" y2="68" stroke="#F1F5F9" stroke-width="1.2"/>
+    <text x="18" y="88" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• Compound action + policy tickets</text><text x="18" y="106" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• Channel &amp; SLA urgency metadata</text><text x="18" y="124" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• Multi-turn &amp; returning threads</text>
+    <rect x="18" y="132" width="134" height="17" rx="8.5" fill="#F0F9FF"/>
+    <text x="85.0" y="144" text-anchor="middle" fill="#0369A1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="700">7 Live Scenarios</text>
+  </g>
+  
+  <g transform="translate(44, 366)" filter="url(#cardShadow)">
+    <rect width="264" height="156" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.3"/>
+    <rect x="0" y="0" width="5" height="156" rx="2.5" fill="#0EA5E9"/>
+    <g transform="translate(18, 16)"><rect width="40" height="40" rx="10" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.2"/><g transform="translate(0.0, 0.0)"><ellipse cx="20" cy="12" rx="11" ry="4.2" fill="none" stroke="#0284C7" stroke-width="1.9"/><path d="M9 12 V28 C9 30.4 13.9 32.2 20 32.2 C26.1 32.2 31 30.4 31 28 V12" fill="none" stroke="#0284C7" stroke-width="1.9"/><path d="M9 20 C9 22.4 13.9 24.2 20 24.2 C26.1 24.2 31 22.4 31 20" fill="none" stroke="#0284C7" stroke-width="1.7"/></g></g>
+    <text x="68" y="32" fill="#0F172A" font-family="Inter, -apple-system, sans-serif" font-size="14" font-weight="800">MetroPass External DB</text>
+    <text x="68" y="50" fill="#0284C7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="700">data/external/metropass.db</text>
+    <line x1="18" y1="68" x2="248" y2="68" stroke="#F1F5F9" stroke-width="1.2"/>
+    <text x="18" y="88" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• Users &amp; is_blocked security flag</text><text x="18" y="106" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• Basic (4) &amp; Premium (8) quotas</text><text x="18" y="124" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• Experiences &amp; live reservations</text>
+    <rect x="18" y="132" width="148" height="17" rx="8.5" fill="#F0F9FF"/>
+    <text x="92.0" y="144" text-anchor="middle" fill="#0369A1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="700">ACID Rollback Safe</text>
+  </g>
+  
+  <g transform="translate(44, 542)" filter="url(#cardShadow)">
+    <rect width="264" height="156" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.3"/>
+    <rect x="0" y="0" width="5" height="156" rx="2.5" fill="#38BDF8"/>
+    <g transform="translate(18, 16)"><rect width="40" height="40" rx="10" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.2"/><g transform="translate(0.0, 0.0)"><path d="M13 8 H24 L29 13 V32 H13 Z" fill="none" stroke="#0284C7" stroke-width="1.9" stroke-linejoin="round"/><path d="M24 8 V13 H29 M17 19 H25 M17 24 H25 M17 29 H22" fill="none" stroke="#0284C7" stroke-width="1.7" stroke-linecap="round"/></g></g>
+    <text x="68" y="32" fill="#0F172A" font-family="Inter, -apple-system, sans-serif" font-size="14" font-weight="800">NexusHub Core &amp; KB DB</text>
+    <text x="68" y="50" fill="#0284C7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.6" font-weight="700">data/core/nexushub.db · 6 Tables</text>
+    <line x1="18" y1="68" x2="248" y2="68" stroke="#F1F5F9" stroke-width="1.2"/>
+    <text x="18" y="88" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• 16 curated MetroPass KB guides</text><text x="18" y="106" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• Tickets, metadata &amp; turn history</text><text x="18" y="124" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• Cross-session customer identity</text>
+    <rect x="18" y="132" width="155" height="17" rx="8.5" fill="#F0F9FF"/>
+    <text x="95.5" y="144" text-anchor="middle" fill="#0369A1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="700">16 Curated Articles</text>
+  </g>
+  <rect x="44" y="716" width="264" height="42" rx="9" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="176" y="734" text-anchor="middle" fill="#334155" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">memory_load_node</text>
+  <text x="176" y="749" text-anchor="middle" fill="#64748B" font-family="Inter, -apple-system, sans-serif" font-size="10.3">MemorySaver thread_id + nexushub.db recall</text>
+
+  <!-- SWIMLANE 02 -->
+  <g transform="translate(370, 112)" filter="url(#zoneShadow)">
+    <rect width="328" height="664" rx="16" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+    <path d="M 1 16 Q 1 1 16 1 L 312 1 Q 327 1 327 16 L 327 58 L 1 58 Z" fill="#EEF2FF"/>
+    <line x1="1" y1="58" x2="327" y2="58" stroke="#C7D2FE" stroke-width="1.2"/>
+    <rect x="16" y="15" width="28" height="28" rx="7" fill="#4F46E5"/>
+    <text x="30" y="34" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="800">02</text>
+    <text x="54" y="28" fill="#1E1B4B" font-family="Inter, -apple-system, sans-serif" font-size="12.2" font-weight="800" letter-spacing="0.4">TRIAGE &amp; FASTMCP PLANE</text>
+    <text x="54" y="45" fill="#4338CA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="600">Classifier · MCP · Hybrid RAG</text>
+  </g>
+  
+  <g transform="translate(388, 190)" filter="url(#cardShadow)">
+    <rect width="292" height="154" rx="12" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.4"/>
+    <g transform="translate(16, 16)"><rect width="42" height="42" rx="10" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.2"/><g transform="translate(1.0, 1.0)"><path d="M8 10 H32 L23 20.5 V30 L17 32.5 V20.5 Z" fill="none" stroke="#4F46E5" stroke-width="1.9" stroke-linejoin="round"/></g></g>
+    <text x="68" y="33" fill="#0F172A" font-family="Inter, -apple-system, sans-serif" font-size="14.2" font-weight="800">Pydantic Triage Agent</text>
+    <text x="68" y="51" fill="#4F46E5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="700">classifier_agent · Structured</text>
+    <line x1="16" y1="68" x2="276" y2="68" stroke="#F1F5F9" stroke-width="1.2"/>
+    <text x="16" y="88" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• Scores issue, urgency &amp; sentiment</text><text x="16" y="107" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• Honors CRM critical SLA overrides</text>
+    <rect x="16" y="122" width="260" height="22" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="146" y="137" text-anchor="middle" fill="#334155" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="600">TicketClassification (ops + kb flags)</text>
+  </g>
+  
+  <g transform="translate(388, 382)" filter="url(#cardShadow)">
+    <rect width="292" height="150" rx="12" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.4"/>
+    <g transform="translate(16, 16)"><rect width="42" height="42" rx="10" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.2"/><g transform="translate(1.0, 1.0)"><rect x="8" y="9" width="24" height="22" rx="4" fill="none" stroke="#4F46E5" stroke-width="1.9"/><line x1="8" y1="15" x2="32" y2="15" stroke="#4F46E5" stroke-width="1.6"/><path d="M13 20 L17 23 L13 26 M19 26 H26" fill="none" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+    <text x="68" y="33" fill="#0F172A" font-family="Inter, -apple-system, sans-serif" font-size="14.2" font-weight="800">FastMCP Tool Server</text>
+    <text x="68" y="51" fill="#4F46E5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="700">nexushub-support-mcp · 7 Tools</text>
+    <line x1="16" y1="68" x2="276" y2="68" stroke="#F1F5F9" stroke-width="1.2"/>
+    <text x="16" y="88" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• lookup, subscription, reservation</text><text x="16" y="107" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• process_refund, search_kb, history</text>
+    <rect x="16" y="118" width="260" height="22" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="146" y="133" text-anchor="middle" fill="#334155" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="600">In-Process &amp; Stdio MCP Protocol</text>
+  </g>
+
+  <!-- Card 2C: Prominent Foundation / Store Card -->
+  <g transform="translate(388, 570)" filter="url(#cardShadow)">
+    <rect width="292" height="186" rx="12" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.6"/>
+    <rect x="0" y="0" width="292" height="6" rx="3" fill="#0891B2"/>
+    <g transform="translate(16, 20)"><rect width="44" height="44" rx="10" fill="#ECFEFF" stroke="#A5F3FC" stroke-width="1.2"/><g transform="translate(2.0, 2.0)"><circle cx="18" cy="18" r="8.5" fill="none" stroke="#0891B2" stroke-width="2"/><line x1="24.2" y1="24.2" x2="31" y2="31" stroke="#0891B2" stroke-width="2.3" stroke-linecap="round"/></g></g>
+    <text x="72" y="37" fill="#0F172A" font-family="Inter, -apple-system, sans-serif" font-size="14.3" font-weight="800">Calibrated Hybrid RAG</text>
+    <text x="72" y="55" fill="#0E7490" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="700">75% Dense + 25% Stem Lexical</text>
+    <line x1="16" y1="74" x2="276" y2="74" stroke="#F1F5F9" stroke-width="1.2"/>
+    <g transform="translate(16, 86)">
+      <rect width="124" height="44" rx="8" fill="#F0FDFA" stroke="#CCFBF1"/>
+      <text x="62" y="20" text-anchor="middle" fill="#0F766E" font-family="ui-monospace, Menlo, monospace" font-size="13.8" font-weight="800">16 Docs</text>
+      <text x="62" y="36" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="9.8" font-weight="600">Knowledge Base</text>
+      <rect x="136" y="0" width="124" height="44" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <text x="198" y="20" text-anchor="middle" fill="#0F172A" font-family="ui-monospace, Menlo, monospace" font-size="13.8" font-weight="800">0.55</text>
+      <text x="198" y="36" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="9.8" font-weight="600">Confidence Gate</text>
+    </g>
+    <text x="146" y="152" text-anchor="middle" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="600">SHA-256 cached article vectors</text>
+    <text x="146" y="170" text-anchor="middle" fill="#64748B" font-family="Inter, -apple-system, sans-serif" font-size="10.2">Verbatim OOS anti-rewrite check</text>
+  </g>
+
+  <!-- SWIMLANE 03 -->
+  <g transform="translate(744, 112)" filter="url(#zoneShadow)">
+    <rect width="360" height="664" rx="16" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
+    <path d="M 1 16 Q 1 1 16 1 L 344 1 Q 359 1 359 16 L 359 58 L 1 58 Z" fill="#ECFDF5"/>
+    <line x1="1" y1="58" x2="359" y2="58" stroke="#A7F3D0" stroke-width="1.2"/>
+    <rect x="16" y="15" width="28" height="28" rx="7" fill="#059669"/>
+    <text x="30" y="34" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="800">03</text>
+    <text x="54" y="28" fill="#064E3B" font-family="Inter, -apple-system, sans-serif" font-size="12.2" font-weight="800" letter-spacing="0.4">SUPERVISOR STATEGRAPH</text>
+    <text x="54" y="45" fill="#047857" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="600">Dynamic Multi-Agent Chaining</text>
+  </g>
+
+  <!-- Card 3A -->
+  <g transform="translate(762, 190)" filter="url(#cardShadow)">
+    <rect width="324" height="130" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <g transform="translate(16, 16)"><rect width="42" height="42" rx="10" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.2"/><g transform="translate(1.0, 1.0)"><rect x="11" y="11" width="18" height="18" rx="4" fill="none" stroke="#0D9488" stroke-width="1.9"/><circle cx="20" cy="20" r="3.5" fill="#0D9488"/><path d="M15 7 V11 M25 7 V11 M15 29 V33 M25 29 V33 M7 15 H11 M7 25 H11 M29 15 H33 M29 25 H33" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round"/></g></g>
+    <text x="68" y="33" fill="#0F172A" font-family="Inter, -apple-system, sans-serif" font-size="14.2" font-weight="800">Supervisor Router</text>
+    <text x="68" y="51" fill="#0D9488" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="700">supervisor_agent · Loop Cap 7</text>
+    <line x1="16" y1="67" x2="308" y2="67" stroke="#F1F5F9" stroke-width="1.2"/>
+    <text x="16" y="87" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.3" font-weight="500">• Chains Ops -&gt; RAG on multi-hop</text><text x="16" y="106" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.3" font-weight="500">• Non-repeat node safety rules</text>
+  </g>
+
+  <!-- Card 3B -->
+  <g transform="translate(762, 358)" filter="url(#cardShadow)">
+    <rect width="324" height="156" rx="12" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.4"/>
+    <g transform="translate(16, 16)"><rect width="42" height="42" rx="10" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.2"/><g transform="translate(1.0, 1.0)"><path d="M20 8 L32 14 L20 20 L8 14 Z" fill="none" stroke="#0284C7" stroke-width="1.9" stroke-linejoin="round"/><path d="M8 20 L20 26 L32 20 M8 26 L20 32 L32 26" fill="none" stroke="#0284C7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+    <text x="68" y="33" fill="#0F172A" font-family="Inter, -apple-system, sans-serif" font-size="14.2" font-weight="800">Resolution Synthesizer</text>
+    <text x="68" y="51" fill="#0284C7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="700">response_synthesizer_agent</text>
+    <line x1="16" y1="68" x2="308" y2="68" stroke="#F1F5F9" stroke-width="1.2"/>
+    <text x="16" y="88" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.3" font-weight="500">• Unifies DB mutations + KB cites</text><text x="16" y="107" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.3" font-weight="500">• Personalizes returning customers</text><text x="16" y="126" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.3" font-weight="500">• Upgrades guest ticket ownership</text>
+  </g>
+
+  <!-- Trust / Governance Boundary Box around Card 3C -->
+  <g transform="translate(756, 550)">
+    <rect width="336" height="210" rx="14" fill="#FEF2F2" fill-opacity="0.55" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="6 4"/>
+    <rect x="14" y="-10" width="228" height="20" rx="6" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1"/>
+    <text x="128.0" y="4" text-anchor="middle" fill="#991B1B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="800" letter-spacing="0.4">CONFIDENCE &amp; POLICY ESCALATION</text>
+
+    <g transform="translate(8, 15)" filter="url(#cardShadow)">
+      <rect width="320" height="186" rx="11" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.3"/>
+      <g transform="translate(14, 14)"><rect width="42" height="42" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.2"/><g transform="translate(1.0, 1.0)"><path d="M20 7 L31 11.5 V19.5 C31 26.8 26.2 31.5 20 34 C13.8 31.5 9 26.8 9 19.5 V11.5 Z" fill="none" stroke="#059669" stroke-width="1.9" stroke-linejoin="round"/><path d="M15.5 20.5 L18.8 23.8 L25.2 17.2" fill="none" stroke="#059669" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+      <text x="68" y="31" fill="#0F172A" font-family="Inter, -apple-system, sans-serif" font-size="14.2" font-weight="800">Tier-2 Escalation Gate</text>
+      <text x="68" y="49" fill="#059669" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="700">escalation_agent · SLA Brief</text>
+      <line x1="14" y1="64" x2="306" y2="64" stroke="#F1F5F9" stroke-width="1.2"/>
+      <text x="14" y="84" fill="#334155" font-family="Inter, -apple-system, sans-serif" font-size="11.3" font-weight="600">• RAG confidence &lt; 0.55 -&gt; Escalate</text><text x="14" y="104" fill="#334155" font-family="Inter, -apple-system, sans-serif" font-size="11.3" font-weight="600">• Blocks is_blocked=True unblocking</text><text x="14" y="124" fill="#334155" font-family="Inter, -apple-system, sans-serif" font-size="11.3" font-weight="600">• Gates subscription fee refunds</text>
+      <rect x="14" y="150" width="292" height="24" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <text x="160" y="166" text-anchor="middle" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">1h Critical · 4h High · 24h Std SLA</text>
+    </g>
+  </g>
+
+  <!-- SWIMLANE 04 -->
+  <g transform="translate(1150, 112)" filter="url(#zoneShadow)">
+    <rect width="302" height="664" rx="16" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5"/>
+    <path d="M 1 16 Q 1 1 16 1 L 286 1 Q 301 1 301 16 L 301 58 L 1 58 Z" fill="#F5F3FF"/>
+    <line x1="1" y1="58" x2="301" y2="58" stroke="#DDD6FE" stroke-width="1.2"/>
+    <rect x="16" y="15" width="28" height="28" rx="7" fill="#7C3AED"/>
+    <text x="30" y="34" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="800">04</text>
+    <text x="54" y="28" fill="#2E1065" font-family="Inter, -apple-system, sans-serif" font-size="12.2" font-weight="800" letter-spacing="0.4">DUAL MEMORY &amp; CI GATES</text>
+    <text x="54" y="45" fill="#6D28D9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="600">memory_persist · Pytest · CI</text>
+  </g>
+
+  <!-- Card 4A -->
+  <g transform="translate(1166, 190)" filter="url(#cardShadow)">
+    <rect width="270" height="164" rx="12" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.4"/>
+    <g transform="translate(16, 16)"><rect width="42" height="42" rx="10" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.2"/><g transform="translate(1.0, 1.0)"><ellipse cx="20" cy="12" rx="11" ry="4.2" fill="none" stroke="#7C3AED" stroke-width="1.9"/><path d="M9 12 V28 C9 30.4 13.9 32.2 20 32.2 C26.1 32.2 31 30.4 31 28 V12" fill="none" stroke="#7C3AED" stroke-width="1.9"/><path d="M9 20 C9 22.4 13.9 24.2 20 24.2 C26.1 24.2 31 22.4 31 20" fill="none" stroke="#7C3AED" stroke-width="1.7"/></g></g>
+    <text x="68" y="33" fill="#0F172A" font-family="Inter, -apple-system, sans-serif" font-size="14" font-weight="800">Persistent Memory Node</text>
+    <text x="68" y="51" fill="#7C3AED" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.4" font-weight="700">memory_persist_node · ORM</text>
+    <line x1="16" y1="68" x2="254" y2="68" stroke="#F1F5F9" stroke-width="1.2"/>
+    <text x="16" y="88" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• Writes Ticket, Metadata &amp; Turns</text><text x="16" y="108" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• Enables cross-session user recall</text><text x="16" y="128" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• Full audit trail in nexushub.db</text>
+  </g>
+
+  <!-- Card 4B: 2x2 Verified Benchmark Scorecard -->
+  <g transform="translate(1166, 374)" filter="url(#cardShadow)">
+    <rect width="270" height="202" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.4"/>
+    <text x="16" y="26" fill="#0F172A" font-family="Inter, -apple-system, sans-serif" font-size="13" font-weight="800">Verified Support Telemetry</text>
+    <text x="16" y="42" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Live Multi-Agent + Pytest Suite</text>
+    
+    <g transform="translate(14, 54)">
+      <rect width="116" height="62" rx="8" fill="#FAF5FF" stroke="#E9D5FF"/>
+      <text x="10" y="19" fill="#6B21A8" font-family="Inter, sans-serif" font-size="9.6" font-weight="700">SCENARIOS</text>
+      <text x="10" y="42" fill="#0F172A" font-family="ui-monospace, Menlo, monospace" font-size="16.5" font-weight="800">7 / 7</text>
+      <rect x="10" y="50" width="96" height="4" rx="2" fill="#E9D5FF"/>
+      <rect x="10" y="50" width="96" height="4" rx="2" fill="#7C3AED"/>
+    </g>
+    <g transform="translate(140, 54)">
+      <rect width="116" height="62" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+      <text x="10" y="19" fill="#065F46" font-family="Inter, sans-serif" font-size="9.6" font-weight="700">RAG CONF</text>
+      <text x="10" y="42" fill="#0F172A" font-family="ui-monospace, Menlo, monospace" font-size="14.5" font-weight="800">0.96–1.00</text>
+      <rect x="10" y="50" width="96" height="4" rx="2" fill="#A7F3D0"/>
+      <rect x="10" y="50" width="94" height="4" rx="2" fill="#059669"/>
+    </g>
+    <g transform="translate(14, 126)">
+      <rect width="116" height="62" rx="8" fill="#F0F9FF" stroke="#BAE6FD"/>
+      <text x="10" y="19" fill="#075985" font-family="Inter, sans-serif" font-size="9.6" font-weight="700">MCP TOOLS</text>
+      <text x="10" y="42" fill="#0F172A" font-family="ui-monospace, Menlo, monospace" font-size="14.5" font-weight="800">7 Active</text>
+      <rect x="10" y="50" width="96" height="4" rx="2" fill="#BAE6FD"/>
+      <rect x="10" y="50" width="96" height="4" rx="2" fill="#0284C7"/>
+    </g>
+    <g transform="translate(140, 126)">
+      <rect width="116" height="62" rx="8" fill="#FFFBEB" stroke="#FDE68A"/>
+      <text x="10" y="19" fill="#92400E" font-family="Inter, sans-serif" font-size="9.6" font-weight="700">PYTEST CI</text>
+      <text x="10" y="42" fill="#0F172A" font-family="ui-monospace, Menlo, monospace" font-size="16.5" font-weight="800">14 / 14</text>
+      <rect x="10" y="50" width="96" height="4" rx="2" fill="#FDE68A"/>
+      <rect x="10" y="50" width="96" height="4" rx="2" fill="#D97706"/>
+    </g>
+  </g>
+
+  <!-- Card 4C -->
+  <g transform="translate(1166, 596)" filter="url(#cardShadow)">
+    <rect width="270" height="160" rx="12" fill="#FFFFFF" stroke="#BBF7D0" stroke-width="1.5"/>
+    <g transform="translate(16, 16)"><rect width="42" height="42" rx="10" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1.2"/><g transform="translate(1.0, 1.0)"><circle cx="20" cy="20" r="12" fill="none" stroke="#16A34A" stroke-width="2"/><path d="M14.5 20.2 L18.3 24 L26 16.2" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+    <text x="68" y="33" fill="#0F172A" font-family="Inter, -apple-system, sans-serif" font-size="14" font-weight="800">Air-Gapped Pytest CI</text>
+    <text x="68" y="51" fill="#15803D" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.4" font-weight="700">test_nexushub_e2e.py · ci.yml</text>
+    <line x1="16" y1="68" x2="254" y2="68" stroke="#F1F5F9" stroke-width="1.2"/>
+    <text x="16" y="88" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• Isolated tmp_path SQLite per test</text><text x="16" y="107" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• FastMCP Client roundtrip checks</text><text x="16" y="126" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• 8-node StateGraph E2E verification</text>
+    <rect x="16" y="134" width="238" height="18" rx="5" fill="#F0FDF4"/>
+    <text x="135" y="147" text-anchor="middle" fill="#15803D" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.6" font-weight="700">.github/workflows/ci.yml · Passing</text>
+  </g>
+
+  <!-- NUMBERED DATA-FLOW CONNECTORS -->
+  <path d="M 324 268 L 384 268" fill="none" stroke="#4F46E5" stroke-width="2.4" marker-end="url(#arrowIndigo)"/>
+  <circle cx="350" cy="268" r="11" fill="#4F46E5"/>
+  <text x="350" y="272" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="800">1</text>
+
+  <path d="M 534 344 L 534 378" fill="none" stroke="#4F46E5" stroke-width="2.4" marker-end="url(#arrowIndigo)"/>
+  <circle cx="534" cy="361" r="10.5" fill="#4F46E5"/>
+  <text x="534" y="365" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="800">2</text>
+
+  <path d="M 534 532 L 534 566" fill="none" stroke="#4F46E5" stroke-width="2.4" marker-end="url(#arrowIndigo)"/>
+  <circle cx="534" cy="549" r="10.5" fill="#4F46E5"/>
+  <text x="534" y="553" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="800">3</text>
+
+  <path d="M 924 320 L 924 354" fill="none" stroke="#059669" stroke-width="2.4" marker-end="url(#arrowEmerald)"/>
+  <circle cx="924" cy="337" r="10.5" fill="#059669"/>
+  <text x="924" y="341" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="800">4</text>
+
+  <path d="M 762 436 L 721 436 L 721 654 L 684 654" fill="none" stroke="#0284C7" stroke-width="2.3" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
+  <g transform="translate(705, 526)">
+    <rect x="-15" y="0" width="62" height="36" rx="7" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="1.2"/>
+    <text x="16" y="15" text-anchor="middle" fill="#0369A1" font-family="ui-monospace, Menlo, monospace" font-size="9.3" font-weight="800">FastMCP +</text>
+    <text x="16" y="28" text-anchor="middle" fill="#0369A1" font-family="ui-monospace, Menlo, monospace" font-size="9.3" font-weight="800">RAG State</text>
+  </g>
+
+  <path d="M 1036 514 L 1036 562" fill="none" stroke="#059669" stroke-width="2.4" marker-end="url(#arrowEmerald)"/>
+  <circle cx="1036" cy="535" r="10.5" fill="#059669"/>
+  <text x="1036" y="539" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="800">5</text>
+
+  <path d="M 1084 654 L 1127 654 L 1127 272 L 1162 272" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#arrowPurple)"/>
+  <circle cx="1127" cy="463" r="11.5" fill="#7C3AED"/>
+  <text x="1127" y="467" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="800">6</text>
+
+  <path d="M 1301 354 L 1301 370" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#arrowPurple)"/>
+
+  <!-- Bottom 6-Step Flow Summary Bar -->
+  <g transform="translate(28, 792)">
+    <rect width="1424" height="66" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.4"/>
+    <g transform="translate(20, 18)" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#334155">
+      <rect x="0" y="6" width="18" height="18" rx="9" fill="#4F46E5"/><text x="9" y="19" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="800">1</text><text x="23" y="19">Memory Load</text>
+      <text x="104" y="19" fill="#94A3B8">→</text>
+      <rect x="122" y="6" width="18" height="18" rx="9" fill="#4F46E5"/><text x="131" y="19" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="800">2</text><text x="145" y="19">Pydantic Triage</text>
+      <text x="252" y="19" fill="#94A3B8">→</text>
+      <rect x="270" y="6" width="18" height="18" rx="9" fill="#0891B2"/><text x="279" y="19" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="800">3</text><text x="293" y="19">Supervisor Route</text>
+      <text x="406" y="19" fill="#94A3B8">→</text>
+      <rect x="424" y="6" width="18" height="18" rx="9" fill="#0284C7"/><text x="433" y="19" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="800">4</text><text x="447" y="19">FastMCP + RAG</text>
+      <text x="541" y="19" fill="#94A3B8">→</text>
+      <rect x="559" y="6" width="18" height="18" rx="9" fill="#059669"/><text x="568" y="19" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="800">5</text><text x="582" y="19">0.55 / SLA Gate</text>
+      <text x="689" y="19" fill="#94A3B8">→</text>
+      <rect x="707" y="6" width="18" height="18" rx="9" fill="#7C3AED"/><text x="716" y="19" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="800">6</text><text x="730" y="19">SQLite Persist</text>
+    </g>
+    <line x1="1098" y1="12" x2="1098" y2="54" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="1116" y="29" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">nexushub-autonomous-knowledge-agent</text>
+    <text x="1116" y="46" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.3">Amit Kumar (@kenseiAmit) · MIT License</text>
+  </g>
+</svg>
